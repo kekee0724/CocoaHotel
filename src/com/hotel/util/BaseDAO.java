@@ -9,13 +9,19 @@ public class BaseDAO {
 	private PreparedStatement ps;
 
 	private ResultSet rs;
-	private static final String USERNAME = "root";
+	private static final String USERNAME = envOrDefault("DB_USERNAME", "root");
 
-	private static final String PASSWORD = "0724";
+	private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
 	private static final String DRIVER = "com.mysql.jdbc.Driver";
 
-	private static final String URL = "jdbc:mysql://localhost:3306/myhotel?useUnicode=true&characterEncoding=utf8";
+	private static final String URL = envOrDefault("DB_URL",
+			"jdbc:mysql://localhost:3306/myhotel?useUnicode=true&characterEncoding=utf8");
+
+	private static String envOrDefault(String name, String defaultValue) {
+		String value = System.getenv(name);
+		return (value == null || value.isEmpty()) ? defaultValue : value;
+	}
 
 	static {
 		try {
@@ -27,6 +33,9 @@ public class BaseDAO {
 
 	public static Connection getConn() {
 		Connection conn = null;
+		if (PASSWORD == null || PASSWORD.isEmpty()) {
+			throw new IllegalStateException("DB_PASSWORD environment variable is not set");
+		}
 		try {
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 		} catch (Exception e) {
