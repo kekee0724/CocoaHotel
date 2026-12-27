@@ -6,9 +6,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import com.hotel.util.room;
 
 public class roomDao {
@@ -16,7 +16,7 @@ public class roomDao {
 
 	}
 
-	// ²éÕÒÈ«²¿·¿¼äĞÅÏ¢
+	// æŸ¥æ‰¾å…¨éƒ¨æˆ¿é—´ä¿¡æ¯
 	public static List<room> queryRoom() {
 		Connection conn = BaseDAO.getConn();
 		PreparedStatement pstmt = null;
@@ -47,7 +47,7 @@ public class roomDao {
 		return roomList;
 	}
 
-	// ¸ù¾İid²éÕÒ·¿¼äĞÅÏ¢
+	// æ ¹æ®idæŸ¥æ‰¾æˆ¿é—´ä¿¡æ¯
 	public static room searchById(HttpSession session, HttpServletResponse response) {
 		Connection conn = BaseDAO.getConn();
 		PreparedStatement pstmt = null;
@@ -88,10 +88,10 @@ public class roomDao {
 		return null;
 	}
 
-	// É¾³ı·¿¼äĞÅÏ¢
+	// åˆ é™¤æˆ¿é—´ä¿¡æ¯
 	public static String deleteRoomById(HttpServletRequest request, HttpServletResponse response) {
 		if (request.getParameter("id") == null) {
-			System.out.println("ÇëÊäÈëid");
+			System.out.println("è¯·è¾“å…¥id");
 		}
 		String id = request.getParameter("id");
 		Connection conn = null;
@@ -108,10 +108,10 @@ public class roomDao {
 			e.printStackTrace();
 		}
 		BaseDAO.close(null, pstmt, conn);
-		return "É¾³ı³É¹¦";
+		return "åˆ é™¤æˆåŠŸ";
 	}
 
-	// ĞŞ¸Ä·¿¼äĞÅÏ¢
+	// ä¿®æ”¹æˆ¿é—´ä¿¡æ¯
 	public static String updateRoom(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
 
 		Connection conn = BaseDAO.getConn();
@@ -122,11 +122,11 @@ public class roomDao {
 		String guestName = request.getParameter("guestName");
 		if (request.getParameter("roomType") == null) {
 			response.setHeader("refresh", "2;URL=updateRoom.jsp");
-			return "ÇëÑ¡Ôñ·¿¼äÀàĞÍ";
+			return "è¯·é€‰æ‹©æˆ¿é—´ç±»å‹";
 		}
 		if (request.getParameter("status") == null) {
 			response.setHeader("refresh", "2;URL=updateRoom.jsp");
-			return "ÇëÑ¡ÔñÊÇ·ñÈë×¡";
+			return "è¯·é€‰æ‹©æ˜¯å¦å…¥ä½";
 		}
 		String roomType = request.getParameter("roomType");
 		String checkInDate = request.getParameter("checkInDate");
@@ -134,19 +134,19 @@ public class roomDao {
 		String normalPrice = request.getParameter("normalPrice");
 		String memberPrice = request.getParameter("memberPrice");
 		String status = request.getParameter("status");
-		if (status.equals("¿ÕÏĞ")) {
+		if (status.equals("ç©ºé—²")) {
 			if (roomNumber.equals("") || normalPrice.equals("") || memberPrice.equals("")) {
 				response.setHeader("refresh", "2;URL=updateRoom.jsp");
-				return "ÇëÌîĞ´ÍêÕûĞÅÏ¢";
+				return "è¯·å¡«å†™å®Œæ•´ä¿¡æ¯";
 			}
-			guestName = "ÔİÎŞ";
-			phonenumber = "ÔİÎŞ";
-			checkInDate = "ÔİÎŞ";
+			guestName = "æš‚æ— ";
+			phonenumber = "æš‚æ— ";
+			checkInDate = "æš‚æ— ";
 		} else {
 			if (roomNumber.equals("") || normalPrice.equals("") || memberPrice.equals("") || guestName.equals("")
 					|| phonenumber.equals("") || checkInDate.equals("")) {
 				response.setHeader("refresh", "2;URL=insertRoom.jsp");
-				return "ÇëÌîĞ´ÍêÕûĞÅÏ¢";
+				return "è¯·å¡«å†™å®Œæ•´ä¿¡æ¯";
 			}
 		}
 		String sql = "update room set roomNumber=?,roomType=?,guestName=?,phonenumber=?,checkInDate=?,normalPrice=?,memberPrice=?,status=? where id=? ";
@@ -163,7 +163,7 @@ public class roomDao {
 			pstmt.setString(9, id);
 			pstmt.executeUpdate();
 			response.setHeader("refresh", "2;URL=roomInfo.jsp");
-			return "ĞŞ¸Ä³É¹¦,Á½ÃëÖÓºó»Øµ½¹ÜÀíÔ±Ò³Ãæ";
+			return "ä¿®æ”¹æˆåŠŸ,ä¸¤ç§’é’Ÿåå›åˆ°ç®¡ç†å‘˜é¡µé¢";
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -173,7 +173,7 @@ public class roomDao {
 		return null;
 	}
 
-	// °´ÊôĞÔ²éÕÒĞÅÏ¢
+	// æŒ‰å±æ€§æŸ¥æ‰¾ä¿¡æ¯
 	public static List<room> searchRoomByAttribute(HttpServletRequest request, HttpServletResponse response) {
 		Connection conn = BaseDAO.getConn();
 		PreparedStatement pstmt = null;
@@ -226,7 +226,7 @@ public class roomDao {
 		}
 	}
 
-	// °´ÕÕÓÃ»§Ãû²éÕÒ
+	// æŒ‰ç…§ç”¨æˆ·åæŸ¥æ‰¾
 	public static List<room> searchRoomByGuestName(HttpServletRequest request, HttpServletResponse response) {
 		Connection conn = BaseDAO.getConn();
 		PreparedStatement pstmt = null;
@@ -260,7 +260,7 @@ public class roomDao {
 		return roomList;
 	}
 
-	// Ôö¼Ó·¿¼ä
+	// å¢åŠ æˆ¿é—´
 	public static String insertRoom(HttpServletRequest request, HttpServletResponse response) {
 		Connection conn = BaseDAO.getConn();
 		PreparedStatement pstmt = null;
@@ -268,11 +268,11 @@ public class roomDao {
 		String guestName = request.getParameter("guestName");
 		if (request.getParameter("roomType") == null) {
 			response.setHeader("refresh", "2;URL=insertRoom.jsp");
-			return "ÇëÑ¡Ôñ·¿¼äÀàĞÍ";
+			return "è¯·é€‰æ‹©æˆ¿é—´ç±»å‹";
 		}
 		if (request.getParameter("status") == null) {
 			response.setHeader("refresh", "2;URL=insertRoom.jsp");
-			return "ÇëÑ¡ÔñÊÇ·ñÈë×¡";
+			return "è¯·é€‰æ‹©æ˜¯å¦å…¥ä½";
 		}
 		String roomType = request.getParameter("roomType");
 		String checkInDate = request.getParameter("checkInDate");
@@ -281,19 +281,19 @@ public class roomDao {
 		String memberPrice = request.getParameter("memberPrice");
 		String status = request.getParameter("status");
 		System.out.println(phonenumber);
-		if (status.equals("¿ÕÏĞ")) {
+		if (status.equals("ç©ºé—²")) {
 			if (roomNumber.equals("") || normalPrice.equals("") || memberPrice.equals("")) {
 				response.setHeader("refresh", "2;URL=insertRoom.jsp");
-				return "ÇëÌîĞ´ÍêÕûĞÅÏ¢";
+				return "è¯·å¡«å†™å®Œæ•´ä¿¡æ¯";
 			}
-			guestName = "ÔİÎŞ";
-			phonenumber = "ÔİÎŞ";
-			checkInDate = "ÔİÎŞ";
+			guestName = "æš‚æ— ";
+			phonenumber = "æš‚æ— ";
+			checkInDate = "æš‚æ— ";
 		} else {
 			if (roomNumber.equals("") || normalPrice.equals("") || memberPrice.equals("") || guestName.equals("")
 					|| phonenumber.equals("") || checkInDate.equals("")) {
 				response.setHeader("refresh", "2;URL=insertRoom.jsp");
-				return "ÇëÌîĞ´ÍêÕûĞÅÏ¢";
+				return "è¯·å¡«å†™å®Œæ•´ä¿¡æ¯";
 			}
 		}
 		String sql = "insert into room(roomNumber,roomType,guestName,phonenumber,checkInDate,normalPrice,memberPrice,status) value(?,?,?,?,?,?,?,?)";
@@ -315,7 +315,7 @@ public class roomDao {
 			e.printStackTrace();
 		}
 		BaseDAO.close(null, pstmt, conn);
-		return "Ìí¼Ó³É¹¦";
+		return "æ·»åŠ æˆåŠŸ";
 	}
 
 }

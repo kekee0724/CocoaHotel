@@ -1,5 +1,7 @@
 # CocoaHotel
 
+![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-6DB33F) ![MyBatis](https://img.shields.io/badge/MyBatis-3.0.5-red) ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1)
+
 酒店管理系统（学习项目）：客房预订、入住/退房、房态管理，含管理员与客户两类用户。
 
 ## 技术栈
@@ -29,3 +31,12 @@
 先执行 `src/myhotel.sql` 建库，再设置上述变量后部署运行。
 
 > 注意：旧版本曾把数据库密码提交进仓库，Git 历史里仍可查到；如该密码还在任何环境使用，请立即轮换。
+
+## 技术栈（2026-12-28 升级）
+
+Java 17 + Spring Boot 3.5.16（Maven WAR，内嵌 Tomcat + jakarta JSP/JSTL）+ MyBatis 3.0.5 + MySQL 8（mysql-connector-j）。原 Spring 3.2 XML 配置与 WebContent/WEB-INF/lib 下的旧 jar 已移除，配置改为 application.properties，凭据走环境变量 DB_URL/DB_USERNAME/DB_PASSWORD。
+
+```bash
+DB_PASSWORD=... mvn -DskipTests package
+java -jar target/cocoa-hotel-0.0.1-SNAPSHOT.war
+```
