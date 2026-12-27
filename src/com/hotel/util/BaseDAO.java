@@ -13,7 +13,7 @@ public class BaseDAO {
 
 	private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
-	private static final String DRIVER = "com.mysql.jdbc.Driver";
+	private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
 
 	private static final String URL = envOrDefault("DB_URL",
 			"jdbc:mysql://localhost:3306/myhotel?useUnicode=true&characterEncoding=utf8");
