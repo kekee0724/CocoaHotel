@@ -20,14 +20,14 @@
 	      <value>com.mysql.jdbc.Driver</value>  
 	  </property>  
 	  <property name="url">  
-	      <value>jdbc:mysql://localhost:3306/myhotel?characterEncoding=UTF-8</value>  
+	      <value>#{systemEnvironment['DB_URL'] ?: 'jdbc:mysql://localhost:3306/myhotel?characterEncoding=UTF-8'}</value>  
 	
 	  </property>  
 	  <property name="username">  
-	      <value>root</value>  
+	      <value>#{systemEnvironment['DB_USERNAME'] ?: 'root'}</value>  
 	  </property>  
 	  <property name="password">  
-	      <value>0724</value>  
+	      <value>#{systemEnvironment['DB_PASSWORD']}</value>  
 	  </property>  	
 	</bean>
 	
