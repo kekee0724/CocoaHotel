@@ -1,6 +1,6 @@
 # CocoaHotel
 
-![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-6DB33F) ![MyBatis](https://img.shields.io/badge/MyBatis-3.0.5-red) ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1)
+![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-6DB33F) ![MyBatis](https://img.shields.io/badge/MyBatis-4.1.0-red) ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1)
 
 酒店管理系统（学习项目）：客房预订、入住/退房、房态管理，含管理员与客户两类用户。
 
@@ -9,8 +9,8 @@
 | 组件 | 版本 / 说明 |
 | --- | --- |
 | Java | 17（`pom.xml` 中 `java.version=17`） |
-| Spring Boot | 3.5.16（`spring-boot-starter-web`，内嵌 Tomcat，jakarta JSP/JSTL） |
-| MyBatis | 3.0.5（`mybatis-spring-boot-starter`） |
+| Spring Boot | 4.2.1（`spring-boot-starter-webmvc`，内嵌 Tomcat 11.0.30，jakarta JSP/JSTL） |
+| MyBatis | 4.1.0（`mybatis-spring-boot-starter`，MyBatis 3.5.19 / MyBatis-Spring 4.1.0） |
 | MySQL | 8（`mysql-connector-j`，runtime 依赖） |
 | 构建 | Maven，`pom.xml`，WAR 打包（`warSourceDirectory=WebContent`，`failOnMissingWebXml=false`） |
 
@@ -20,7 +20,8 @@
 
 | 分支 | 作用 | 状态 |
 | --- | --- | --- |
-| `master` | 主分支，Java 17 + Spring Boot 3.5.16 + MyBatis 3.0.5 升级基线 | 活跃（默认分支） |
+| `master` | 主分支，Java 17 + Spring Boot 4.2.1 + MyBatis 4.1.0 升级基线 | 活跃（默认分支） |
+| `feat/upgrade-boot42` | Spring Boot 3.5.16 → 4.2.1、MyBatis starter 3.0.5 → 4.1.0、`spring-boot-starter-web` 改名 `spring-boot-starter-webmvc`；JSP 本批不迁移，仍为 WAR + `tomcat-embed-jasper`（Tomcat 11.0.30 / jakarta.servlet-api 6.1.0 / JSTL API 3.0.2） | 本轮维护分支（合并入 `master`） |
 | `chore/upgrade-boot35-java17` | 清理 `WebContent/WEB-INF/lib` 遗留旧 jar 与旧 SSM XML、同步驱动类并修订本 README | 本轮维护分支（合并入 `master`） |
 | `fix/remove-hardcoded-db-credentials` | 将硬编码数据库凭据改为环境变量读取 | 已合并至 `master`（PR #1，远端保留） |
 
@@ -73,6 +74,8 @@ java -jar target/cocoa-hotel-0.0.1-SNAPSHOT.war
 
 | 日期 | Commit | 说明 |
 | --- | --- | --- |
+| 2027-01-02 | `f5e35cf` | chore: rename spring-boot-starter-web to spring-boot-starter-webmvc for Boot 4 |
+| 2027-01-02 | `98369b7` | chore: upgrade Spring Boot 3.5.16 to 4.2.1 and MyBatis starter 3.0.5 to 4.1.0（mvn package 成功；隔离 MySQL 冒烟 /index.jsp、/login.jsp、/UserListServlet 均 200） |
 | 2026-12-28 | `7a9385f` | chore: remove legacy Spring 3.2 jars/XML (Boot 3.5 Maven build) |
 | 2026-12-28 | `dbc91b5` | chore: remove legacy Spring 3.2 jars/XML (Boot 3.5 Maven build) |
 | 2026-12-28 | `32703f6` | chore: remove legacy Spring 3.2 jars/XML (Boot 3.5 Maven build) |
